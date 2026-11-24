@@ -29,6 +29,7 @@
     4. Create the *galib.extremal* subpackage
         1. Bring everything from the PathLims package.
         2. Include extremal properties and models for the clustering coefficient.
+    5. Add modular graph null-case in the Rich-Club notebook. The goal of rich-club detection is not to reproduce it. That is a loable question, but a different one.
 
 
 
