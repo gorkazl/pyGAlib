@@ -90,7 +90,7 @@ ShufflePartition
 ROLES OF NODES IN NETWORKS WITH MODULAR ORGANIZATION
 ----------------------------------------------------
 ParticipationMatrix
-    Summarises the number of links each node makes across modules.
+    Counts the number of neighbours every node has in each module.
 ParticipationVectors
     Probability of nodes to belong to each module, given a partition of the network.
 
@@ -1445,7 +1445,7 @@ def AssortativityMatrix(adjmatrix, partition, weighted=False, normed=False, self
     --------
     NeighboursDegree : Average neighbours' degree of nodes with given degree k, for all k.
     Modularity : Computes the Newman modularity given a partition of nodes.
-    ParticipationMatrix : Summarises the number of links each node makes across modules.
+    ParticipationMatrix : Counts the number of neighbours every node has in each module.
     """
     # 0) SECURITY CHECKS AND SETUP
     if weighted not in (True, False):
@@ -1793,7 +1793,7 @@ def PartitionMatrix(partition):
     See Also
     --------
     AssortativityMatrix : Returns the assortativity matrix of a network for a given a partition.
-    ParticipationMatrix : Summarises the number of links each node makes across modules.
+    ParticipationMatrix : Counts the number of neighbours every node has in each module.
     """
     # Get the number of nodes and communities
     M = len(partition)
@@ -2029,14 +2029,13 @@ def RandomPartition_WithSizes(comsizes, sortnodes=False):
 ################################################################################
 """ROLES OF NODES IN NETWORKS WITH COMMUNITY (ASSORTATIVE) ORGANIZATION"""
 def ParticipationMatrix(adjmatrix, partition):
-    ## TODO: Revise this docstring.
     """
-    Summarises the number of links each node makes across modules.
+    Counts the number of neighbours every node has in each module.
 
     In a network with nodes divided into communities (or categories) the
     participation matrix is a matrix of shape (N,M), where N is the number of
-    nodes and M is the number of modules (or categories). It elements represent
-    the number of links each node make in each of the modules.
+    nodes and M is the number of modules (or categories). Its elements P(i,c)
+    represent the number of links each node i makes in module c.
 
     Reference
     ---------
@@ -2070,7 +2069,6 @@ def ParticipationMatrix(adjmatrix, partition):
     return pmatrix
 
 def ParticipationVectors(adjmatrix, partition):
-    ## TODO: Double-check behaviour when communities of one node happen.
     """
     Probability of nodes to belong to each module, given a partition of the network.
 
@@ -2102,7 +2100,7 @@ def ParticipationVectors(adjmatrix, partition):
 
     See Also
     --------
-    ParticipationMatrix : Summarises the number of links each node makes across modules.
+    ParticipationMatrix : Counts the number of neighbours every node has in each module.
     ParticipationIndex : Participation index of every node, for given a partition of the network.
     DispersionIndex : Dispersion index of every node given a partition of the network.
     NodeRoles : Returns all four parameters to characterise the roles of nodes in modular networks.
@@ -2121,7 +2119,8 @@ def ParticipationVectors(adjmatrix, partition):
     p_vectors = p_vectors.astype(np.float64)
     for c, com in enumerate(partition):
         _commsizes = commsizes.copy()
-        _commsizes[c] -= 1
+        if len(com) > 1:
+            _commsizes[c] -= 1
         p_vectors[com] /= _commsizes
 
     # 2.2) Finally, normalize the vectors to sum 1
@@ -2517,7 +2516,7 @@ def ParticipationIndex_GA(adjmatrix, partition):
     See Also
     --------
     ParticipationIndex : Participation index of every node, for given a partition of the network.
-    ParticipationMatrix : Summarises the number of links each node makes across modules.
+    ParticipationMatrix : Counts the number of neighbours every node has in each module.
     LocalHubness_GA : Returns the z-score of node's local degree.
     """
     # 1) Compute first the participation vectors
